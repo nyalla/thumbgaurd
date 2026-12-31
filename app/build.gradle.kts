@@ -9,11 +9,11 @@ android {
         applicationId = "com.thumbguard.ai"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.2"
+        versionCode = 2
+        versionName = "0.3"
     }
     buildFeatures { viewBinding = true }
-    androidResources { noCompress += "task" }
+    androidResources { noCompress += listOf("task", "mp3") }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -41,6 +41,7 @@ val fetchModels = tasks.register("fetchModels") {
             if (target.exists()) continue
             target.parentFile.mkdirs()
             val part = file("src/main/assets/$name.part")
+            if (part.exists()) part.delete()
             uri("https://storage.googleapis.com/mediapipe-models/$name/$name/float16/1/$name.task")
                 .toURL().openStream().use { input -> part.outputStream().use { input.copyTo(it) } }
             check(part.renameTo(target)) { "Could not save $name.task" }

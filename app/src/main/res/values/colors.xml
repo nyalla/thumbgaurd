@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand_primary">#2F6F6A</color>
+    <color name="brand_primary_dark">#183D3A</color>
+    <color name="brand_primary_container">#D4EFEA</color>
+    <color name="brand_on_primary_container">#0E2E2B</color>
+
+    <color name="surface_bg">#F5F7F6</color>
+    <color name="surface_card">#FFFFFF</color>
+    <color name="surface_subtle">#E8EEEC</color>
+    <color name="text_primary">#15201E</color>
+    <color name="text_secondary">#52635F</color>
+
+    <color name="status_idle_bg">#E2E8E6</color>
+    <color name="status_idle_text">#475552</color>
+    <color name="status_watching_bg">#CCFBF1</color>
+    <color name="status_watching_text">#0F766E</color>
+    <color name="status_near_bg">#FEF3C7</color>
+    <color name="status_near_text">#B45309</color>
+    <color name="status_alert_bg">#FEE2E2</color>
+    <color name="status_alert_text">#B91C1C</color>
+
+    <color name="preview_stroke_idle">#CBD5D2</color>
+    <color name="preview_stroke_watching">#2F6F6A</color>
+    <color name="preview_stroke_near">#F59E0B</color>
+    <color name="preview_stroke_alert">#E53935</color>
+
+    <color name="alert_banner_bg">#E6B91C1C</color>
+    <color name="alert_red">#E53935</color>
+    <color name="alert_amber">#F59E0B</color>
+</resources>

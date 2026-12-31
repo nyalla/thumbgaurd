@@ -1,11 +1,13 @@
 package com.thumbguard.ai.camera
 
+import android.util.Size
 import androidx.activity.ComponentActivity
-import androidx.camera.core.*
+import androidx.camera.core.CameraSelector
+import androidx.camera.core.ImageAnalysis
+import androidx.camera.core.Preview
 import androidx.camera.core.resolutionselector.AspectRatioStrategy
 import androidx.camera.core.resolutionselector.ResolutionSelector
 import androidx.camera.core.resolutionselector.ResolutionStrategy
-import android.util.Size
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
 import androidx.core.content.ContextCompat
@@ -33,24 +35,41 @@ class CameraManager(private val activity: ComponentActivity, private val view: P
                 preview.surfaceProvider = view.surfaceProvider
                 val small = ResolutionSelector.Builder()
                     .setAspectRatioStrategy(AspectRatioStrategy.RATIO_4_3_FALLBACK_AUTO_STRATEGY)
-                    .setResolutionStrategy(ResolutionStrategy(Size(640, 480),
-                        ResolutionStrategy.FALLBACK_RULE_CLOSEST_HIGHER_THEN_LOWER))
+                    .setResolutionStrategy(
+                        ResolutionStrategy(
+                            Size(640, 480),
+                            ResolutionStrategy.FALLBACK_RULE_CLOSEST_HIGHER_THEN_LOWER
+                        )
+                    )
                     .build()
-                val analysis = ImageAnalysis.Builder().setResolutionSelector(small)
+                val analysis = ImageAnalysis.Builder()
+                    .setResolutionSelector(small)
                     .setOutputImageFormat(ImageAnalysis.OUTPUT_IMAGE_FORMAT_RGBA_8888)
                     .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
                     .build()
-                val next = FrameAnalyzer(activity.applicationContext, config,
+                val next = FrameAnalyzer(
+                    activity.applicationContext,
+                    config,
                     { r -> main.execute { if (mine == session) onResult(r) } },
-                    { m -> main.execute { if (mine == session) onError(m) } })
+                    { m -> main.execute { if (mine == session) onError(m) } }
+                )
                 analyzer = next
                 analysis.setAnalyzer(worker, next)
                 cameras.unbindAll()
-                cameras.bindToLifecycle(activity, CameraSelector.DEFAULT_FRONT_CAMERA, preview, analysis)
+                cameras.bindToLifecycle(
+                    activity,
+                    CameraSelector.DEFAULT_FRONT_CAMERA,
+                    preview,
+                    analysis
+                )
             } catch (e: Exception) {
                 onError(e.message ?: "Unknown camera error")
             }
         }, main)
+    }
+
+    fun setThreshold(threshold: Float) {
+        analyzer?.setThreshold(threshold)
     }
 
     fun stop() {

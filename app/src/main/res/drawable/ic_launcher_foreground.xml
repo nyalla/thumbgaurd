@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer protective shield -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54,25 L76,33 C76,50.5 70.8,67.2 54,81 C37.2,67.2 32,50.5 32,33 Z" />
+    <!-- Inner teal shield fill -->
+    <path
+        android:fillColor="#FF255B56"
+        android:pathData="M54,30 L71.5,36.4 C71.5,50.2 67.3,63.8 54,75.2 C40.7,63.8 36.5,50.2 36.5,36.4 Z" />
+    <!-- Stylized calm face inside shield -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M46.5,47m-2.4,0a2.4,2.4 0,1 1,4.8 0a2.4,2.4 0,1 1,-4.8 0" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M61.5,47m-2.4,0a2.4,2.4 0,1 1,4.8 0a2.4,2.4 0,1 1,-4.8 0" />
+    <path
+        android:pathData="M46.5,56.5 Q54,63.5 61.5,56.5"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.2" />
+    <!-- Subtle mouth guard pulse ring below chin/mouth -->
+    <path
+        android:pathData="M54,58.5m-10,0a10,10 0,1 1,20 0a10,10 0,1 1,-20 0"
+        android:strokeAlpha="0.35"
+        android:strokeColor="#FF5EEAD4"
+        android:strokeWidth="1.6" />
+    <!-- Alert/guard status indicator dot -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M71.5,34.5m-6.2,0a6.2,6.2 0,1 1,12.4 0a6.2,6.2 0,1 1,-12.4 0" />
+    <path
+        android:fillColor="#FFF59E0B"
+        android:pathData="M71.5,34.5m-4.2,0a4.2,4.2 0,1 1,8.4 0a4.2,4.2 0,1 1,-8.4 0" />
+</vector>

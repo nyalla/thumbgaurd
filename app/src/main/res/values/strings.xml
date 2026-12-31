@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ThumbGuard AI</string>
+    <string name="app_subtitle">On-device thumb-near-mouth monitor</string>
+
+    <string name="status_off">OFF</string>
+    <string name="status_starting">STARTING</string>
+    <string name="status_watching">WATCHING</string>
+    <string name="status_near">NEAR</string>
+    <string name="status_alert">ALERT</string>
+
+    <string name="message_off">Monitoring is off</string>
+    <string name="message_starting">Starting detection…</string>
+    <string name="message_no_face">No face found — face the camera</string>
+    <string name="message_no_hand">Watching (no hand detected)</string>
+    <string name="message_watching">Watching</string>
+    <string name="message_alert">Thumb near mouth detected!</string>
+    <string name="message_permission_denied">Camera permission is required. Enable it in app settings.</string>
+    <string name="alert_banner_text">Move thumb away from mouth</string>
+
+    <string name="label_distance">Distance</string>
+    <string name="label_threshold">Threshold</string>
+    <string name="label_events">Events</string>
+    <string name="label_sensitivity">Sensitivity</string>
+    <string name="label_sound">Sound</string>
+    <string name="label_vibrate">Vibrate</string>
+
+    <string name="sens_tight">Tight</string>
+    <string name="sens_balanced">Balanced</string>
+    <string name="sens_early">Early</string>
+
+    <string name="action_start">Start</string>
+    <string name="action_stop">Stop</string>
+</resources>
