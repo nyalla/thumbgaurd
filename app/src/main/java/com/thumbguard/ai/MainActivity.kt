@@ -23,6 +23,8 @@ class MainActivity : AppCompatActivity() {
 
     private val prefs by lazy { getSharedPreferences(PREFS_NAME, MODE_PRIVATE) }
     private var selectedThreshold = THRESHOLD_BALANCED
+    private var useFrontCamera = true
+    private var isMonitoring = false
     private var events = 0
 
     private val permission =
@@ -47,6 +49,7 @@ class MainActivity : AppCompatActivity() {
         val soundOn = prefs.getBoolean(KEY_SOUND, true)
         val vibrateOn = prefs.getBoolean(KEY_VIBRATE, true)
         val sensitivity = prefs.getInt(KEY_SENSITIVITY, SENS_BALANCED)
+        useFrontCamera = prefs.getBoolean(KEY_USE_FRONT, true)
 
         selectedThreshold = thresholdFor(sensitivity)
         alerts.soundEnabled = soundOn
@@ -62,9 +65,16 @@ class MainActivity : AppCompatActivity() {
             }
         )
         ui.thresholdValue.text = formatRatio(selectedThreshold)
+        updateCameraToggleUi()
     }
 
     private fun setupControls() {
+        ui.switchCamera.setOnClickListener {
+            useFrontCamera = !useFrontCamera
+            prefs.edit().putBoolean(KEY_USE_FRONT, useFrontCamera).apply()
+            updateCameraToggleUi()
+            if (isMonitoring) bindCamera(resetEvents = false)
+        }
         ui.soundChip.setOnCheckedChangeListener { _, checked ->
             alerts.soundEnabled = checked
             prefs.edit().putBoolean(KEY_SOUND, checked).apply()
@@ -99,11 +109,20 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun startMonitoring() {
+        bindCamera(resetEvents = true)
+    }
+
+    private fun bindCamera(resetEvents: Boolean) {
+        alerts.stopAlert()
         setRunning(true)
-        events = 0
-        ui.eventsValue.text = "0"
+        if (resetEvents) {
+            events = 0
+            ui.eventsValue.text = "0"
+        }
+        ui.overlay.show(null)
         ui.distanceValue.text = "—"
         ui.dwellProgress.progress = 0
+        ui.dwellProgress.setIndicatorColor(ContextCompat.getColor(this, R.color.brand_primary))
         ui.alertBanner.visibility = View.GONE
         ui.status.text = getString(R.string.message_starting)
         applyBadge(
@@ -112,10 +131,21 @@ class MainActivity : AppCompatActivity() {
             R.color.status_watching_text,
             R.color.preview_stroke_watching
         )
-        camera.start(DetectionConfig(threshold = selectedThreshold), ::showResult) { message ->
+        camera.start(
+            DetectionConfig(threshold = selectedThreshold),
+            useFrontCamera,
+            ::showResult
+        ) { message ->
             stopMonitoring()
             ui.status.text = "Monitoring failed: $message"
         }
+    }
+
+    private fun updateCameraToggleUi() {
+        ui.switchCameraLabel.setText(if (useFrontCamera) R.string.camera_front else R.string.camera_rear)
+        ui.switchCamera.contentDescription = getString(
+            if (useFrontCamera) R.string.switch_to_rear else R.string.switch_to_front
+        )
     }
 
     private fun showResult(r: FrameResult) {
@@ -225,6 +255,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setRunning(running: Boolean) {
+        isMonitoring = running
         ui.start.isEnabled = !running
         ui.stop.isEnabled = running
         ui.root.keepScreenOn = running
@@ -243,6 +274,7 @@ class MainActivity : AppCompatActivity() {
         private const val KEY_SOUND = "sound_enabled"
         private const val KEY_VIBRATE = "vibration_enabled"
         private const val KEY_SENSITIVITY = "sensitivity"
+        private const val KEY_USE_FRONT = "use_front_camera"
 
         private const val SENS_TIGHT = 0
         private const val SENS_BALANCED = 1

@@ -17,6 +17,7 @@ import com.thumbguard.ai.detection.ThumbDetectionEngine
 data class FrameResult(
     val width: Int,
     val height: Int,
+    val mirrored: Boolean,
     val mouth: Point?,
     val thumbs: List<Point>,
     val closestThumb: Point?,
@@ -31,6 +32,7 @@ data class FrameResult(
 class FrameAnalyzer(
     private val context: Context,
     config: DetectionConfig,
+    private val mirrored: Boolean,
     private val onResult: (FrameResult) -> Unit,
     private val onError: (String) -> Unit
 ) : ImageAnalysis.Analyzer {
@@ -122,6 +124,7 @@ class FrameAnalyzer(
                 FrameResult(
                     width = frameWidth,
                     height = frameHeight,
+                    mirrored = mirrored,
                     mouth = mouth,
                     thumbs = thumbs,
                     closestThumb = closestThumb,

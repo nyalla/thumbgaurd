@@ -21,13 +21,28 @@ class CameraManager(private val activity: ComponentActivity, private val view: P
     private var analyzer: FrameAnalyzer? = null
     private var session = 0
 
-    fun start(config: DetectionConfig, onResult: (FrameResult) -> Unit, onError: (String) -> Unit) {
+    fun start(
+        config: DetectionConfig,
+        useFrontCamera: Boolean,
+        onResult: (FrameResult) -> Unit,
+        onError: (String) -> Unit
+    ) {
         val mine = ++session // results from stopped sessions are ignored
         val future = ProcessCameraProvider.getInstance(activity)
         future.addListener({
             if (mine != session) return@addListener
             try {
                 val cameras = future.get().also { provider = it }
+                val selector = if (useFrontCamera) {
+                    CameraSelector.DEFAULT_FRONT_CAMERA
+                } else {
+                    CameraSelector.DEFAULT_BACK_CAMERA
+                }
+                if (!cameras.hasCamera(selector)) {
+                    val name = if (useFrontCamera) "Front" else "Rear"
+                    onError("$name camera is not available on this device.")
+                    return@addListener
+                }
                 val size = ResolutionSelector.Builder()
                     .setAspectRatioStrategy(AspectRatioStrategy.RATIO_4_3_FALLBACK_AUTO_STRATEGY)
                     .build()
@@ -47,21 +62,19 @@ class CameraManager(private val activity: ComponentActivity, private val view: P
                     .setOutputImageFormat(ImageAnalysis.OUTPUT_IMAGE_FORMAT_RGBA_8888)
                     .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
                     .build()
+                val previous = analyzer
                 val next = FrameAnalyzer(
                     activity.applicationContext,
                     config,
+                    useFrontCamera,
                     { r -> main.execute { if (mine == session) onResult(r) } },
                     { m -> main.execute { if (mine == session) onError(m) } }
                 )
                 analyzer = next
                 analysis.setAnalyzer(worker, next)
                 cameras.unbindAll()
-                cameras.bindToLifecycle(
-                    activity,
-                    CameraSelector.DEFAULT_FRONT_CAMERA,
-                    preview,
-                    analysis
-                )
+                previous?.let { old -> worker.execute { old.close() } }
+                cameras.bindToLifecycle(activity, selector, preview, analysis)
             } catch (e: Exception) {
                 onError(e.message ?: "Unknown camera error")
             }

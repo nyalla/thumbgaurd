@@ -1,6 +1,6 @@
 # ThumbGuard AI
 
-An offline, on-device Android app that monitors the front camera in real time to detect when a thumb stays near the mouth and triggers an immediate **sound, vibration, and visual alert**.
+An offline, on-device Android app that monitors the front or rear camera in real time to detect when a thumb stays near the mouth and triggers an immediate **sound, vibration, and visual alert**.
 
 All processing runs locally using MediaPipe Vision tasks and CameraX. Network permissions (`INTERNET`, `ACCESS_NETWORK_STATE`) are explicitly stripped from the manifest, and backups are disabled.
 
@@ -16,7 +16,8 @@ All processing runs locally using MediaPipe Vision tasks and CameraX. Network pe
   - Repeating haptic vibration pattern (API 26+ `VibrationEffect`).
   - Red preview border, status pill (`ALERT`), progress bar, and `"Move thumb away from mouth"` banner overlay.
   - Alerts start once the dwell time is reached and stop automatically when the thumb moves away (after the grace period), monitoring stops, or the app moves to the background.
-- **Visual overlay (`OverlayView`)** — Displays mirrored DPI-scaled dots for mouth and thumb tip(s), a dashed threshold ring around the mouth sized to the active sensitivity, and a connecting line when near or alerting.
+- **Front / rear camera toggle** — Tap the **Front / Rear** button in the top-right corner of the preview to switch cameras seamlessly (even while monitoring, preserving the event count). Overlay mirroring adjusts automatically (`mirrored` for front, unmirrored for rear), and the choice is persisted.
+- **Visual overlay (`OverlayView`)** — Displays DPI-scaled dots for mouth and thumb tip(s) aligned with the active camera preview, a dashed threshold ring around the mouth sized to the active sensitivity, and a connecting line when near or alerting.
 - **Live configurable controls (persisted in `SharedPreferences`)**
   - **Sound** toggle chip
   - **Vibrate** toggle chip

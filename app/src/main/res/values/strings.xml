@@ -31,4 +31,9 @@
 
     <string name="action_start">Start</string>
     <string name="action_stop">Stop</string>
+
+    <string name="camera_front">Front</string>
+    <string name="camera_rear">Rear</string>
+    <string name="switch_to_rear">Switch to rear camera</string>
+    <string name="switch_to_front">Switch to front camera</string>
 </resources>

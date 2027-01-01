@@ -10,7 +10,7 @@ import android.view.View
 import com.thumbguard.ai.camera.FrameResult
 import com.thumbguard.ai.detection.Point
 
-/** Draws the mouth target ring, connecting line when near, and mirrored landmark dots. */
+/** Draws the mouth target ring, connecting line when near, and landmark dots matching preview mirroring. */
 class OverlayView(context: Context, attrs: AttributeSet) : View(context, attrs) {
     private val density = context.resources.displayMetrics.density
     private fun dp(value: Float): Float = value * density
@@ -50,7 +50,7 @@ class OverlayView(context: Context, attrs: AttributeSet) : View(context, attrs) 
         val offsetX = (width - w) / 2f
         val offsetY = (height - h) / 2f
 
-        fun mapX(p: Point): Float = offsetX + (1f - p.x) * w
+        fun mapX(p: Point): Float = offsetX + (if (r.mirrored) 1f - p.x else p.x) * w
         fun mapY(p: Point): Float = offsetY + p.y * h
 
         val accent = when {
